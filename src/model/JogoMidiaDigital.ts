@@ -1,7 +1,7 @@
 import { Jogo } from "./Jogo";
 
 export class JogoMidiaDigital extends Jogo {
-  private _plataforma: string;
+  
   private _contaDoJogo: string;
   private _senhaDaConta: string;
 
@@ -13,8 +13,9 @@ export class JogoMidiaDigital extends Jogo {
     tempoLocacao: number,
     preco: number,
     quantidade: number,
-    disponibilidade: boolean,
     plataforma: string,
+    disponibilidade: boolean,
+
     contaDoJogo: string,
     senhaDaConta: string,
   ) {
@@ -26,11 +27,12 @@ export class JogoMidiaDigital extends Jogo {
       tempoLocacao,
       preco,
       quantidade,
-      disponibilidade,
-    );
+      plataforma,
+      disponibilidade
+    )
     this._contaDoJogo = contaDoJogo;
     this._senhaDaConta = senhaDaConta;
-    this._plataforma = plataforma;
+    
   }
 
   public get contaDoJogo(): string {
@@ -50,7 +52,7 @@ export class JogoMidiaDigital extends Jogo {
   }
 
   public alugarJogo(quantidade: number): void {
-    const disponivel = this.vericarDisponibilidade(quantidade);
+    const disponivel = this.quantidade>= quantidade ? true : false;
     if (disponivel) {
       this.quantidade -= quantidade;
       if (this.quantidade === 0) {
@@ -66,8 +68,5 @@ export class JogoMidiaDigital extends Jogo {
     }
   }
 
-  public visualizar(): void {
-    super.visualizar();
-    console.log(`Plataforma do Jogo: ${this._plataforma}`);
-  }
+
 }
