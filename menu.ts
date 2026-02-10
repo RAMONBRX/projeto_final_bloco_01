@@ -1,9 +1,38 @@
+import { JogoMidiaDigital } from "./src/model/JogoMidiaDigital";
+import { JogoMidiaFisica } from "./src/model/JogoMidiaFisica";
 import { Colors } from "./src/util/Colors";
 import { Input } from "./src/util/Input";
 
 export function main() {
 
     let opcao: number;
+
+    // Testes da Classe Midia Digital
+
+    const jogoMidiaDigital1 = new JogoMidiaDigital(1, "Elden Ring", "Souls Like",1, 30, 50,2, true,"pc", "eldenring@gmail.com","elden123.")
+
+    jogoMidiaDigital1. visualizar();
+
+    jogoMidiaDigital1.alugarJogo(1);
+
+    jogoMidiaDigital1.alugarJogo(2);
+
+    jogoMidiaDigital1.visualizar();
+
+    jogoMidiaDigital1.alugarJogo(1);
+
+    
+
+    // Testes da Classe Midia Fisica
+    const jogoMidiaFisica1 = new JogoMidiaFisica(2, "Kingdom Hearts", "Hack and Slash",2, 15, 35, 1, true, 20);
+
+    jogoMidiaFisica1.visualizar();
+
+    jogoMidiaFisica1.alugarJogo(2);
+
+    jogoMidiaFisica1.alugarJogo(1);
+
+    jogoMidiaFisica1.visualizar();
 
     while (true) {
 
